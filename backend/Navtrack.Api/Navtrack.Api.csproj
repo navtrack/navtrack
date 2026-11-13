@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <JSModulesEnabled>false</JSModulesEnabled>
+    </PropertyGroup>
+
     <ItemGroup>
-        <PackageReference Include="NSwag.AspNetCore" Version="14.7.1" />
+        <PackageReference Include="NSwag.AspNetCore" Version="14.8.0" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="NSwag.MSBuild" Version="14.7.1">
+        <PackageReference Include="NSwag.MSBuild" Version="14.8.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>

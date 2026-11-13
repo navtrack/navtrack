@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Navtrack.Listener.Models;
 
@@ -33,7 +34,11 @@ public static class GpsUtil
     {
         int multiplier = cardinalPoint is CardinalPoint.South or CardinalPoint.West ? -1 : 1;
           
-        return Math.Round((degrees + minutes/60) * multiplier, 6, MidpointRounding.ToZero);
+        // Truncate decimal coordinates without binary floating-point rounding at the six-digit boundary.
+        decimal decimalDegrees = decimal.Parse(degrees.ToString("G15", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+        decimal decimalMinutes = decimal.Parse(minutes.ToString("G15", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+        decimal coordinate = (decimalDegrees + decimalMinutes / 60) * multiplier;
+        return (double)Math.Round(coordinate, 6, MidpointRounding.ToZero);
     }
 
     public static double ConvertStringToDecimal(string value, string cardinalDirection)
@@ -57,11 +62,11 @@ public static class GpsUtil
     {
         MatchCollection matchCollection = new Regex(regExPattern).Matches(point);
 
-        int multiplier = cardinalDirection is "S" or "W" ? -1 : 1;
         double degrees = double.Parse(matchCollection[0].Groups[1].Value);
-        double minutes = double.Parse(matchCollection[0].Groups[2].Value) / 60;
+        double minutes = double.Parse(matchCollection[0].Groups[2].Value);
 
-        return Math.Round((degrees + minutes) * multiplier, 6, MidpointRounding.ToZero);
+        CardinalPoint cardinalPoint = cardinalDirection is "S" or "W" ? CardinalPoint.South : CardinalPoint.North;
+        return ConvertDmmToDecimal(degrees, minutes, cardinalPoint);
     }
 
     private static double Parse_DDDmmmmmm(IReadOnlyList<string> input)
