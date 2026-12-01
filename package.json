@@ -34,7 +34,7 @@
     "jotai": "2.19.0",
     "jotai-family": "1.1.0",
     "leaflet": "1.9.4",
-    "maplibre-gl": "4.7.1",
+    "maplibre-gl": "5.24.1",
     "orval": "7.13.2",
     "prettier": "3.3.3",
     "prettier-plugin-tailwindcss": "^0.7.0",
